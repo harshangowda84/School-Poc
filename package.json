@@ -1,0 +1,9 @@
+{
+  "name": "zoho-school-demo",
+  "version": "1.0.0",
+  "description": "Dummy School Portal designed for testing Zoho CRM, Books, Desk, Sign, and Webhook integrations.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

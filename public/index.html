@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oakridge School Portal — Zoho Integration Sandbox</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">OS</div>
+        <div>
+          <div class="brand-title">Oakridge School</div>
+          <div class="brand-sub">Zoho PoC Portal</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-item" data-tab="admissions">Admissions <span class="nav-tag">CRM</span></button>
+        <button class="nav-item" data-tab="invoices">Fee Invoicing <span class="nav-tag">Books</span></button>
+        <button class="nav-item" data-tab="tickets">Parent Support <span class="nav-tag">Desk</span></button>
+        <button class="nav-item" data-tab="console">API &amp; Webhook Log</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="oauth-pill">
+          <span class="dot"></span>
+          <span>OAuth 2.0: <strong>Mock Mode</strong></span>
+        </div>
+        <button id="resetBtn" class="btn-reset">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <p class="subtitle">End-to-End School Workflows Mapped to Zoho Modules (API-Ready Architecture)</p>
+        </div>
+        <div class="credits-bar">
+          <div class="credit-chip">CRM Credits: <strong id="crmCredits">5000</strong></div>
+          <div class="credit-chip">Books Calls: <strong id="booksCredits">1000</strong></div>
+          <div class="credit-chip">Desk Credits: <strong id="deskCredits">5000</strong></div>
+        </div>
+      </header>
+
+      <!-- TAB: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Admissions</div>
+            <div class="kpi-value" id="kpiAdmissions">0</div>
+            <div class="kpi-meta">Synced to Zoho CRM Leads</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Fee Invoices</div>
+            <div class="kpi-value" id="kpiInvoices">0</div>
+            <div class="kpi-meta">Generated in Zoho Books</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Open Support Tickets</div>
+            <div class="kpi-value" id="kpiTickets">0</div>
+            <div class="kpi-meta">Routed to Zoho Desk</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Simulated API Calls</div>
+            <div class="kpi-value" id="kpiLogs">0</div>
+            <div class="kpi-meta">Outbound + Webhooks</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Zoho Module Integration Map (School App)</h2>
+          <p class="card-desc">Each module below is wired to local mock endpoints in <code>server.js</code> and ready to swap with live Zoho REST APIs.</p>
+          <div class="module-grid">
+            <div class="module-box">
+              <div class="module-head"><strong>Zoho CRM</strong> <span class="badge free">Free / Paid</span></div>
+              <p><strong>Admissions:</strong> Captures inquiries and fires an <code>Enrolled</code> webhook when approved.</p>
+            </div>
+            <div class="module-box">
+              <div class="module-head"><strong>Zoho Books</strong> <span class="badge free">Free / Paid</span></div>
+              <p><strong>Invoicing:</strong> Auto-creates Term 1 fee invoices and notifies app when paid.</p>
+            </div>
+            <div class="module-box">
+              <div class="module-head"><strong>Zoho Desk</strong> <span class="badge free">Free / Paid</span></div>
+              <p><strong>Ticketing:</strong> Logs parent transport, fee, and certificate queries.</p>
+            </div>
+            <div class="module-box">
+              <div class="module-head"><strong>Zoho Sign</strong> <span class="badge paid">Paid Webhooks</span></div>
+              <p><strong>Signatures:</strong> Tracks parent consent form completion on enrollment.</p>
+            </div>
+            <div class="module-box">
+              <div class="module-head"><strong>Zoho Cliq</strong> <span class="badge free">Free Webhooks</span></div>
+              <p><strong>Messaging:</strong> Sends instant admission alerts to staff channels.</p>
+            </div>
+            <div class="module-box">
+              <div class="module-head"><strong>Zoho Flow</strong> <span class="badge free">100 Tasks/mo Free</span></div>
+              <p><strong>Automation:</strong> Low-code glue for cross-app notifications and folders.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ADMISSIONS (CRM) -->
+      <section id="tab-admissions" class="tab-panel">
+        <div class="split-layout">
+          <div class="card form-card">
+            <h2>New Admission Inquiry</h2>
+            <p class="card-desc">Simulates <code>POST /crm/v8/Leads</code> + Zoho Cliq alert.</p>
+            <form id="admissionForm">
+              <label>Student Full Name
+                <input type="text" id="admStudentName" placeholder="e.g., Kabir Mehta" required />
+              </label>
+              <label>Parent Name
+                <input type="text" id="admParentName" placeholder="e.g., Neha Mehta" required />
+              </label>
+              <label>Parent Email
+                <input type="email" id="admEmail" placeholder="neha@example.com" required />
+              </label>
+              <label>Applying Grade
+                <select id="admGrade">
+                  <option>Grade 1</option>
+                  <option>Grade 3</option>
+                  <option>Grade 5</option>
+                  <option>Grade 8</option>
+                  <option>Grade 10</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-primary">Submit to Zoho CRM</button>
+            </form>
+          </div>
+
+          <div class="card table-card">
+            <h2>Admission Pipeline (Zoho CRM Leads)</h2>
+            <p class="card-desc">Click <strong>Simulate CRM Approve</strong> to trigger a CRM Webhook &rarr; Auto-Invoice in Zoho Books.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Grade</th>
+                  <th>Zoho Lead ID</th>
+                  <th>Stage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admissionsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: FEE INVOICING (BOOKS) -->
+      <section id="tab-invoices" class="tab-panel">
+        <div class="card">
+          <h2>Student Fee Invoices (Zoho Books)</h2>
+          <p class="card-desc">Invoices are auto-generated when a CRM admission is approved. Click <strong>Simulate Books Paid Webhook</strong> to mark paid.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice #</th>
+                <th>Student</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Zoho Books ID</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="invoicesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: PARENT SUPPORT (DESK) -->
+      <section id="tab-tickets" class="tab-panel">
+        <div class="split-layout">
+          <div class="card form-card">
+            <h2>Raise Support Ticket</h2>
+            <p class="card-desc">Simulates <code>POST /api/v1/tickets</code> in Zoho Desk.</p>
+            <form id="ticketForm">
+              <label>Parent Name
+                <input type="text" id="tktParentName" placeholder="e.g., Priya Verma" required />
+              </label>
+              <label>Subject
+                <input type="text" id="tktSubject" placeholder="e.g., Fee receipt correction" required />
+              </label>
+              <label>Department
+                <select id="tktDepartment">
+                  <option>Transport</option>
+                  <option>Accounts &amp; Fees</option>
+                  <option>Academics</option>
+                  <option>IT Support</option>
+                </select>
+              </label>
+              <label>Priority
+                <select id="tktPriority">
+                  <option>Low</option>
+                  <option selected>Medium</option>
+                  <option>High</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-primary">Create Ticket in Zoho Desk</button>
+            </form>
+          </div>
+
+          <div class="card table-card">
+            <h2>Parent Support Tickets (Zoho Desk)</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticket #</th>
+                  <th>Parent</th>
+                  <th>Subject</th>
+                  <th>Department</th>
+                  <th>Zoho Desk ID</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ticketsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: API & WEBHOOK CONSOLE -->
+      <section id="tab-console" class="tab-panel">
+        <div class="card console-card">
+          <h2>Live Zoho API &amp; Webhook Activity Log</h2>
+          <p class="card-desc">Every action in the Dummy App logs the exact Zoho REST endpoint or Webhook event that will run in production.</p>
+          <div id="apiLogList" class="console-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
